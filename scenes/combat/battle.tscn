@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c0pobs56khl6g"]
+
+[ext_resource type="Script" uid="uid://lih6o0gcp4j5" path="res://scenes/combat/battle_manager.gd" id="1_agnou"]
+
+[node name="Battle" type="Node2D" unique_id=925687267]
+script = ExtResource("1_agnou")
+
+[node name="Actors" type="Node2D" parent="." unique_id=1517011600]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=151474719]
