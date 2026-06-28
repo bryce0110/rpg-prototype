@@ -1,10 +1,196 @@
 [gd_scene format=3 uid="uid://c0pobs56khl6g"]
 
-[ext_resource type="Script" uid="uid://lih6o0gcp4j5" path="res://scenes/combat/battle_manager.gd" id="1_agnou"]
+[ext_resource type="Script" uid="uid://lih6o0gcp4j5" path="res://scripts/combat/battle_manager.gd" id="1_agnou"]
+[ext_resource type="PackedScene" uid="uid://bvxyipoljcnjq" path="res://scenes/character.tscn" id="2_3vhqq"]
+[ext_resource type="Script" uid="uid://8tqctqovjcbe" path="res://scripts/combat/character_stats.gd" id="3_cr0qs"]
+[ext_resource type="Texture2D" uid="uid://dc72b7x8rh5gg" path="res://assets/test-character/characters_32_24_16_transparent.png" id="4_85hy3"]
+[ext_resource type="Script" uid="uid://iu6eu6strspu" path="res://scripts/combat/battle_ui.gd" id="4_a4igv"]
+[ext_resource type="Texture2D" uid="uid://cgr3ky18ku3pg" path="res://assets/monsters/banshee_sprite.png" id="5_nbo3i"]
+[ext_resource type="Texture2D" uid="uid://xc0pit6c88ds" path="res://assets/monsters/harpy_sprite.png" id="6_1gep8"]
+[ext_resource type="Texture2D" uid="uid://qfmbogyrqkc7" path="res://assets/monsters/golem_sprite.png" id="7_ypw3g"]
+
+[sub_resource type="Resource" id="Resource_cr0qs"]
+script = ExtResource("3_cr0qs")
+name = "Player 1"
+agility = 10
+metadata/_custom_type_script = "uid://8tqctqovjcbe"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txmw6"]
+atlas = ExtResource("4_85hy3")
+region = Rect2(42, 4, 31, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3dvn"]
+atlas = ExtResource("4_85hy3")
+region = Rect2(10, 4, 15, 32)
+
+[sub_resource type="Resource" id="Resource_a4igv"]
+script = ExtResource("3_cr0qs")
+name = "Player 2"
+agility = 12
+metadata/_custom_type_script = "uid://8tqctqovjcbe"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfqqo"]
+atlas = ExtResource("4_85hy3")
+region = Rect2(44, 40, 29, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_834tv"]
+atlas = ExtResource("4_85hy3")
+region = Rect2(10, 39, 16, 32)
+
+[sub_resource type="Resource" id="Resource_d2ft2"]
+script = ExtResource("3_cr0qs")
+name = "Player 3"
+agility = 8
+metadata/_custom_type_script = "uid://8tqctqovjcbe"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7f6l5"]
+atlas = ExtResource("4_85hy3")
+region = Rect2(42, 111, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oualr"]
+atlas = ExtResource("4_85hy3")
+region = Rect2(10, 111, 15, 32)
+
+[sub_resource type="Resource" id="Resource_t81kl"]
+script = ExtResource("3_cr0qs")
+name = "Enemy"
+agility = 11
+metadata/_custom_type_script = "uid://8tqctqovjcbe"
+
+[sub_resource type="Resource" id="Resource_42a6d"]
+script = ExtResource("3_cr0qs")
+name = "Enemy 2"
+agility = 14
+metadata/_custom_type_script = "uid://8tqctqovjcbe"
+
+[sub_resource type="Resource" id="Resource_85hy3"]
+script = ExtResource("3_cr0qs")
+name = "Enemy 3"
+agility = 6
+metadata/_custom_type_script = "uid://8tqctqovjcbe"
 
 [node name="Battle" type="Node2D" unique_id=925687267]
 script = ExtResource("1_agnou")
 
 [node name="Actors" type="Node2D" parent="." unique_id=1517011600]
 
+[node name="Players" type="Node2D" parent="Actors" unique_id=1355309398]
+
+[node name="Player" parent="Actors/Players" unique_id=1161262960 instance=ExtResource("2_3vhqq")]
+position = Vector2(864, 200)
+stats = SubResource("Resource_cr0qs")
+is_player = true
+icon = SubResource("AtlasTexture_txmw6")
+texture = SubResource("AtlasTexture_v3dvn")
+
+[node name="Player2" parent="Actors/Players" unique_id=170746399 instance=ExtResource("2_3vhqq")]
+position = Vector2(864, 350)
+stats = SubResource("Resource_a4igv")
+is_player = true
+icon = SubResource("AtlasTexture_hfqqo")
+texture = SubResource("AtlasTexture_834tv")
+
+[node name="Player3" parent="Actors/Players" unique_id=1426600603 instance=ExtResource("2_3vhqq")]
+position = Vector2(864, 500)
+stats = SubResource("Resource_d2ft2")
+is_player = true
+icon = SubResource("AtlasTexture_7f6l5")
+texture = SubResource("AtlasTexture_oualr")
+
+[node name="Enemies" type="Node2D" parent="Actors" unique_id=1379721970]
+
+[node name="Enemy" parent="Actors/Enemies" unique_id=1118215749 instance=ExtResource("2_3vhqq")]
+position = Vector2(296, 200)
+stats = SubResource("Resource_t81kl")
+icon = ExtResource("5_nbo3i")
+texture = ExtResource("5_nbo3i")
+
+[node name="Enemy2" parent="Actors/Enemies" unique_id=1023033847 instance=ExtResource("2_3vhqq")]
+position = Vector2(296, 350)
+stats = SubResource("Resource_42a6d")
+icon = ExtResource("6_1gep8")
+texture = ExtResource("6_1gep8")
+
+[node name="Enemy3" parent="Actors/Enemies" unique_id=1828742755 instance=ExtResource("2_3vhqq")]
+position = Vector2(296, 500)
+stats = SubResource("Resource_85hy3")
+icon = ExtResource("7_ypw3g")
+texture = ExtResource("7_ypw3g")
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=151474719]
+script = ExtResource("4_a4igv")
+
+[node name="Timeline" type="HBoxContainer" parent="UI" unique_id=485347883]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="TimelineSlot" type="Panel" parent="UI/Timeline" unique_id=793586992]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/Timeline/TimelineSlot" unique_id=206895677]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TimelineSlot2" type="Panel" parent="UI/Timeline" unique_id=899498132]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/Timeline/TimelineSlot2" unique_id=492863451]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TimelineSlot3" type="Panel" parent="UI/Timeline" unique_id=167482656]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/Timeline/TimelineSlot3" unique_id=142817969]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TimelineSlot4" type="Panel" parent="UI/Timeline" unique_id=1140654895]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/Timeline/TimelineSlot4" unique_id=1903948886]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TimelineSlot5" type="Panel" parent="UI/Timeline" unique_id=1087980507]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/Timeline/TimelineSlot5" unique_id=1466181617]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TimelineSlot6" type="Panel" parent="UI/Timeline" unique_id=745926915]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/Timeline/TimelineSlot6" unique_id=708741416]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+expand_mode = 1
+stretch_mode = 4
