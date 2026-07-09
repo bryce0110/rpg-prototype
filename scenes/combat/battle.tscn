@@ -12,6 +12,8 @@
 [sub_resource type="Resource" id="Resource_cr0qs"]
 script = ExtResource("3_cr0qs")
 name = "Player 1"
+max_hp = 50
+attack = 10
 agility = 10
 metadata/_custom_type_script = "uid://8tqctqovjcbe"
 
@@ -26,6 +28,8 @@ region = Rect2(10, 4, 15, 32)
 [sub_resource type="Resource" id="Resource_a4igv"]
 script = ExtResource("3_cr0qs")
 name = "Player 2"
+max_hp = 50
+attack = 15
 agility = 12
 metadata/_custom_type_script = "uid://8tqctqovjcbe"
 
@@ -40,6 +44,8 @@ region = Rect2(10, 39, 16, 32)
 [sub_resource type="Resource" id="Resource_d2ft2"]
 script = ExtResource("3_cr0qs")
 name = "Player 3"
+max_hp = 50
+attack = 7
 agility = 8
 metadata/_custom_type_script = "uid://8tqctqovjcbe"
 
@@ -54,18 +60,24 @@ region = Rect2(10, 111, 15, 32)
 [sub_resource type="Resource" id="Resource_t81kl"]
 script = ExtResource("3_cr0qs")
 name = "Enemy"
+max_hp = 50
+attack = 10
 agility = 11
 metadata/_custom_type_script = "uid://8tqctqovjcbe"
 
 [sub_resource type="Resource" id="Resource_42a6d"]
 script = ExtResource("3_cr0qs")
 name = "Enemy 2"
+max_hp = 50
+attack = 7
 agility = 14
 metadata/_custom_type_script = "uid://8tqctqovjcbe"
 
 [sub_resource type="Resource" id="Resource_85hy3"]
 script = ExtResource("3_cr0qs")
 name = "Enemy 3"
+max_hp = 50
+attack = 20
 agility = 6
 metadata/_custom_type_script = "uid://8tqctqovjcbe"
 
@@ -194,3 +206,17 @@ offset_right = 80.0
 offset_bottom = 80.0
 expand_mode = 1
 stretch_mode = 4
+
+[node name="Attack" type="Button" parent="UI" unique_id=325461196]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Attack"

@@ -1,5 +1,6 @@
 class_name BattleManager extends Node2D
 
+# TODO: Make this an actual state machine
 enum BattleState { 
 	START,
 	PLAYER_TURN,
@@ -28,6 +29,10 @@ func _ready() -> void:
 	_next_turn()
 	
 func _next_turn() -> void:
+	_remove_dead_actors()
+	if _check_battle_end():
+		return
+
 	active = turn_queue.get_next()
 	
 	turn_order_changed.emit(turn_queue.get_timeline())
@@ -40,3 +45,38 @@ func _next_turn() -> void:
 func _set_state(new: BattleState) -> void:
 	state = new
 	state_changed.emit(new)
+
+	match new:
+		BattleState.PLAYER_TURN:
+			print("%s's turn!" % active.stats.name)
+		BattleState.ENEMY_TURN:
+			print("%s's turn!" % active.stats.name)
+			_enemy_turn()
+		BattleState.VICTORY:
+			print("Victory!")
+		BattleState.DEFEAT:
+			print("Defeat!")
+
+
+# TODO: Implement actual AI that does something sensible
+func _enemy_turn() -> void:
+	var targets = party.get_children()
+	
+	if targets.size() > 0:
+		var target: Character = targets.pick_random()
+		active.attack(target)
+		_end_turn()
+
+func _remove_dead_actors() -> void:
+	turn_queue.actors = turn_queue.actors.filter(func(c: Character) -> bool: return c.hp > 0)
+
+func _end_turn() -> void:
+	turn_queue.push_back(active, 100)
+	_next_turn()
+
+func _check_battle_end() -> bool:
+	if party.get_children().all(func(c: Character) -> bool: return c.hp <= 0):
+		_set_state(BattleState.DEFEAT)
+	elif enemies.get_children().all(func(c: Character) -> bool: return c.hp <= 0):
+		_set_state(BattleState.VICTORY)
+	return state == BattleState.DEFEAT || state == BattleState.VICTORY

@@ -19,3 +19,10 @@ func _ready() -> void:
 	time = (200 / (log(stats.agility) + 2) - 25) * randf_range(0.9, 1.1)
 	
 	sprite.texture = texture
+
+func attack(target: Character) -> void:
+	if target.hp <= 0:
+		print("%s is already dead!" % target.stats.name)
+	else:
+		target.hp -= stats.attack
+		print("%s attacks %s for %d damage!" % [stats.name, target.stats.name, stats.attack])

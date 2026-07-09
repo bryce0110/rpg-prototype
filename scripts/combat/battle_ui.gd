@@ -1,10 +1,20 @@
 extends CanvasLayer
 
 @onready var timeline: HBoxContainer = $Timeline
+@onready var attack: Button = $Attack
+@onready var battle: BattleManager = get_parent()
 
 func _ready() -> void:
-	var battle: BattleManager = get_parent()
 	battle.turn_order_changed.connect(_refresh_timeline)
+	battle.state_changed.connect(_on_state_changed)
+	attack.pressed.connect(_attack_pressed)
+
+func _on_state_changed(state: BattleManager.BattleState) -> void:
+	attack.visible = (state == BattleManager.BattleState.PLAYER_TURN)
+
+func _attack_pressed() -> void:
+	battle.active.attack(battle.enemies.get_children()[0])
+	battle._end_turn()
 
 func _refresh_timeline(order: Array[Character]) -> void:
 	# TODO: Turn TimelineSlots into their own scene, to make this more dynamic
