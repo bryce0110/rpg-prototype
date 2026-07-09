@@ -5,6 +5,7 @@ enum BattleState {
 	START,
 	PLAYER_TURN,
 	ENEMY_TURN,
+	TARGETING,
 	VICTORY,
 	DEFEAT
 }
@@ -26,6 +27,11 @@ func _ready() -> void:
 	characters.assign(party.get_children())
 	characters.append_array(enemies.get_children())
 	turn_queue = TurnQueue.new(characters)
+
+	UI.ability_selected.connect(_ability_selected)
+	# I really don't like this bubbled up signal, but I don't know if an event bus is suited for this either
+	# Maybe revisit the possibility of an event bus later, once one is added to the project
+	UI.target_selected.connect(_target_selected)
 	_next_turn()
 	
 func _next_turn() -> void:
@@ -57,6 +63,15 @@ func _set_state(new: BattleState) -> void:
 		BattleState.DEFEAT:
 			print("Defeat!")
 
+func _ability_selected() -> void:
+	_set_state(BattleState.TARGETING)
+
+func _target_selected(target: Character) -> void:
+	if not target:
+		_set_state(BattleState.PLAYER_TURN)
+		return
+	active.attack(target)
+	_end_turn()
 
 # TODO: Implement actual AI that does something sensible
 func _enemy_turn() -> void:
