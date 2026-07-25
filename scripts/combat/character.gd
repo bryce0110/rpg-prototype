@@ -8,6 +8,7 @@ class_name Character extends Node2D
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var anim: AnimationPlayer = $AnimationPlayer
+@onready var slash: Sprite2D = $BasicSlash
 
 var hp: int
 var mp: int
@@ -19,6 +20,9 @@ func _ready() -> void:
 	time = (200 / (log(stats.agility) + 2) - 25) * randf_range(0.9, 1.1)
 	
 	sprite.texture = texture
+	
+	if is_player:
+		scale.x = -1
 
 func attack(target: Character) -> void:
 	if target.hp <= 0:

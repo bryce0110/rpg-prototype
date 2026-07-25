@@ -1,13 +1,90 @@
 [gd_scene format=3 uid="uid://bvxyipoljcnjq"]
 
 [ext_resource type="Script" uid="uid://cdcmmwq48vlr5" path="res://scripts/combat/character.gd" id="1_agfs1"]
+[ext_resource type="Texture2D" uid="uid://cn87yknu7k5jg" path="res://assets/anim/BigSlashV.png" id="2_rkhd4"]
 
 [sub_resource type="Animation" id="Animation_lrhn5"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BasicSlash:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_rkhd4"]
+resource_name = "attack_basic"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(50, 0), Vector2(50, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_my7n2"]
+resource_name = "hit_basic"
+length = 0.416675
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BasicSlash:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BasicSlash")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.41666666),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"show"
+}, {
+"args": [],
+"method": &"hide"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dp8ca"]
 _data = {
-&"RESET": SubResource("Animation_lrhn5")
+&"RESET": SubResource("Animation_lrhn5"),
+&"attack_basic": SubResource("Animation_rkhd4"),
+&"hit_basic": SubResource("Animation_my7n2")
 }
 
 [node name="Character" type="Node2D" unique_id=303746179]
@@ -19,3 +96,9 @@ scale = Vector2(3, 3)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1520565478]
 libraries/ = SubResource("AnimationLibrary_dp8ca")
+
+[node name="BasicSlash" type="Sprite2D" parent="." unique_id=1679994222]
+visible = false
+texture = ExtResource("2_rkhd4")
+flip_h = true
+hframes = 5

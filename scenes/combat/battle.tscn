@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://xc0pit6c88ds" path="res://assets/monsters/harpy_sprite.png" id="6_1gep8"]
 [ext_resource type="Texture2D" uid="uid://qfmbogyrqkc7" path="res://assets/monsters/golem_sprite.png" id="7_ypw3g"]
 [ext_resource type="PackedScene" uid="uid://bshbf0mcj4vxs" path="res://scenes/combat/targeting_cursor.tscn" id="9_nbo3i"]
+[ext_resource type="Script" uid="uid://lhu2br1p0lfj" path="res://scripts/combat/battle_animator.gd" id="10_1gep8"]
 
 [sub_resource type="Resource" id="Resource_cr0qs"]
 script = ExtResource("3_cr0qs")
@@ -222,3 +223,6 @@ offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Attack"
+
+[node name="BattleAnimator" type="Node2D" parent="." unique_id=729190756]
+script = ExtResource("10_1gep8")

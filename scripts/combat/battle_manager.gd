@@ -19,6 +19,7 @@ signal turn_order_changed(timeline: Array[Character])
 @onready var party: Node2D = $Actors/Players
 @onready var enemies: Node2D = $Actors/Enemies
 @onready var UI: CanvasLayer = $UI
+@onready var battle_animator: BattleAnimator = $BattleAnimator
 
 var turn_queue: TurnQueue
 
@@ -70,6 +71,7 @@ func _target_selected(target: Character) -> void:
 	if not target:
 		_set_state(BattleState.PLAYER_TURN)
 		return
+	await battle_animator.play_attack(active, [target])
 	active.attack(target)
 	_end_turn()
 
@@ -79,6 +81,7 @@ func _enemy_turn() -> void:
 	
 	if targets.size() > 0:
 		var target: Character = targets.pick_random()
+		await battle_animator.play_attack(active, [target])
 		active.attack(target)
 		_end_turn()
 
