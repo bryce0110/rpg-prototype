@@ -7,3 +7,4 @@ class_name CharacterStats extends Resource
 @export var defense: int
 @export var agility: int
 @export var intelligence: int
+@export var abilities: Array[Ability] = []
